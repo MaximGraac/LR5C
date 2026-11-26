@@ -196,7 +196,6 @@ int task5(void) {
             imin=i;
         }
         r=w[i]/((h[i]*h[i])/100);
-        printf("%lf\n", r);
         if (r<0.19) {
             mr=r;
             idef=i;
