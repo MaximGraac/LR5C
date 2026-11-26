@@ -42,8 +42,8 @@ int task1(void) {
     return 0;
 }
 int task2(void) {
-    double x=0, k=0;
-    int n=0, i=1, l=0, q=0, g=0;
+    double x[arrmax], k=0;
+    int n=0, i=0, l=0, q=0, g=0;
     printf("45) Enter n:\n");
     while (scanf("%i", &n)!=1 || n<=0) {
         printf("Invalid input!\n");
@@ -57,15 +57,19 @@ int task2(void) {
         while (getchar() != '\n');
     }
     printf("45) Enter elements:\n");
-    while (i<=n) {
-        while (scanf("%lf", &x)!=1) {
+    while (i<n) {
+        while (scanf("%lf", &x[i])!=1) {
             printf("Invalid input!\n");
             printf("45) Enter elements:\n");
             while (getchar() != '\n');
         }
-        if (x<k) {
+        i++;
+    }
+    i=0;
+    while (i<n) {
+        if (x[i]<k) {
             l++;
-        } else if (x==k) {
+        } else if (x[i]==k) {
             q++;
         } else {
             g++;
@@ -156,7 +160,7 @@ int task4(void) {
 int task5(void) {
     double h[arrmax], w[arrmax];
     double t=0, r=0, mr=0;
-    int n=0, i=0, j=0, c=0, imax=0, imin=0, idef=0;
+    int n=0, i=0, j=0, imax=0, imin=0, idef=-1;
     printf("162) Enter n (max %i):\n", arrmax);
     while (scanf("%i", &n)!=1 || n<1 || n>arrmax) {
         printf("Invalid input!\n");
@@ -184,16 +188,16 @@ int task5(void) {
         i++;
     }
     i=0;
-    mr=w[0]/h[0];
     while (i<n) {
-        if (w[i]>w[imax]) {
+        if (h[i]>h[imax]) {
             imax=i;
         }
-        if (w[i]<w[imin]) {
+        if (h[i]<h[imin]) {
             imin=i;
         }
-        r=w[i]/h[i];
-        if (r<mr) {
+        r=w[i]/((h[i]*h[i])/100);
+        printf("%lf\n", r);
+        if (r<0.19) {
             mr=r;
             idef=i;
         }
@@ -201,7 +205,9 @@ int task5(void) {
     }
     printf("Max h: %g cm, n %d\n", h[imax], imax+1);
     printf("Min h: %g cm, n %d\n", h[imin], imin+1);
-    printf("Most deficiency w/h n %d\n", idef+1);
+    if (idef!=0) {
+        printf("Most deficiency w/h n %d\n", idef+1);
+    }
     i=0;
     while (i<n-1) {
         j=0;
